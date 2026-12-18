@@ -8,7 +8,7 @@
 
     // true  = trabajar sin pantalla de introducción.
     // false = recuperar la introducción y sus animaciones.
-    const DEV_MODE = true;
+    const DEV_MODE = false;
 
 
     /* =========================================================
