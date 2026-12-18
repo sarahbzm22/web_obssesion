@@ -36,6 +36,7 @@
             --color-1st: #050505;
             --color-2nd: #c00000;
             --color-3rd: #f5f5f5;
+            --color-4th: #090909;
 
             --font-title: "Special Gothic Expanded One", system-ui, sans-serif;
             --font-title2: "Indie Flower", cursive;
@@ -188,56 +189,47 @@
             ></canvas>
 
             <!-- Dark vignette -->
-            <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.35)_100%)]" aria-hidden="true"
-            ></div>
+            <!-- <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.35)_100%)]" aria-hidden="true"
+            ></div> -->
 
             <!-- Hero text -->
             <div class="relative z-10 px-4 py-24 text-center">
 
-                <p class="hero-kicker mb-6 text-white/70">
+                <p class="hero-kicker mb-6 text-3rd/70">
                     A WISH CAN CHANGE EVERYTHING
                 </p>
 
-                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-[#f1e8e8] opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
+                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
                     OBSESSION
                 </h1>
 
-                <p class="hero-subtitle mt-7 text-white/70">
+                <p class="hero-subtitle mt-7 text-3rd/70">
                     HOW FAR WOULD YOU GO TO BE LOVED?
                 </p>
 
             </div>
 
             <!-- Scroll hint -->
-            <span class="absolute bottom-32 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-white/60" aria-hidden="true">
+            <span class="absolute bottom-32 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-3rd/60" aria-hidden="true">
                 SCROLL TO EXPERIENCE
-                <span class="text-base text-red-500">↓</span>
+                <span class="text-base text-2nd">↓</span>
             </span>
 
         </section>
 
         <!-- ONE WISH WILLOW SECTION -->
 
-        <section class="willow-story relative w-full h-screen bg-[#090909]">
+        <section class="willow-story relative w-full h-screen bg-4th">
             <div class="willow-stage relative w-full h-full overflow-hidden">
 
                 <!-- MODELO 3D -->
-                <model-viewer
-                    id="willow-model"
-                    class="willow-model absolute z-10"
-                    src="media/3d/one_wish_willow_package.glb"
-                    orientation="90deg 0deg 0deg"            
-                    camera-orbit="0deg 75deg 110%"
-                    field-of-view="30deg"
-                    shadow-intensity="1"
-                    tone-mapping="neutral"
-                    disable-zoom>
+                <model-viewer id="willow-model" class="willow-model absolute z-10 w-[95vw] h-[95vw] top-[38%] left-[50%] bg-transparent opacity-0 lg:w-[60vw] lg:h-[60vw] lg:top-[47%]" src="media/3d/one_wish_willow_package.glb" orientation="90deg 0deg 0deg" camera-orbit="0deg 75deg 110%" field-of-view="30deg" shadow-intensity="1" tone-mapping="neutral" disable-zoom>
                 </model-viewer>
 
                 <!-- TEXTO -->
-                <div class="willow-text absolute z-20 w-11/12 text-center">
+                <div class="willow-text absolute z-20 w-11/12 text-center top-[73%] left-[50%] opacity-0 lg:top-[76%]">
                     <div class="willow-text-inner">
-                    <h2>"I WISH NIKKI FREEMAN LOVED ME MORE THAN ANYONE IN THE ENTIRE WORLD"</h2>
+                    <h2 class="text-3rd text-[1.5rem] font-normal mb-1rem">"I WISH NIKKI FREEMAN LOVED ME MORE THAN ANYONE IN THE ENTIRE WORLD"</h2>
                 </div>
             </div>
 
@@ -245,7 +237,7 @@
 
 
         <!-- TEMPORARY CHARACTERS SECTION -->
-        <section class="flex min-h-[75svh] flex-col items-center justify-center bg-[#090909] px-6 py-24 text-center" id="characters">
+        <section class="flex min-h-[75svh] flex-col items-center justify-center bg-4th px-6 py-24 text-center" id="characters">
 
             <p class="mb-4 text-[#888]">
                 THE PEOPLE IN THIS STORY

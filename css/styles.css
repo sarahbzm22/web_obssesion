@@ -10,29 +10,16 @@
 /* MODELO 3D */
 
 .willow-model {
-    width: 60vw;
-    height: 60vw;
-    left: 50%;
-    top: 47%;
-    background: transparent;
-    opacity: 0;
     transform-origin: center center;
 }
 
 /* TEXTO */
 
 .willow-text {
-    top: 76%;
-    left: 50%;
     transform: translateX(-50%);
-    opacity: 0;
 }
 
 .willow-text h2 {
-    color: white;
-    font-size: 1.5rem;
-    font-weight: 400;
-    margin-bottom: 1rem;
     animation: etherealFloat 3s ease-in-out infinite;
 }
 
@@ -48,16 +35,3 @@
     }
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-    .willow-model {
-        width: 95vw;
-        height: 95vw;
-        top: 38%;
-    }
-
-    .willow-text {
-        top: 73%;
-    }
-}
