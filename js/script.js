@@ -8,7 +8,7 @@
 
     // true  = trabajar sin pantalla de introducción.
     // false = recuperar la introducción y sus animaciones.
-    const DEV_MODE = true;
+    const DEV_MODE = false;
 
 
     /* =========================================================
@@ -953,3 +953,95 @@
     initStaticShader();
 
 })();
+
+// SECCIÓN ONE WISH WILLOW CON 3D
+
+const willowModel = document.querySelector("#willow-model");
+const willowText = document.querySelector(".willow-text");
+
+willowModel.addEventListener("load", () => {
+
+    // POSICIÓN INICIAL DEL MODELO
+    gsap.set(willowModel, {
+        xPercent: -50,
+        yPercent: -50,
+        x: -window.innerWidth * 0.75,
+        y: -window.innerHeight * 0.65,
+        scale: 0.25,
+        rotation: 0,
+        autoAlpha: 0
+    });
+
+    // POSICIÓN INICIAL DEL TEXTO
+    gsap.set(willowText, {
+        opacity: 0,
+        y: 25
+    });
+
+    // ÁNGULOS DE LA CÁMARA
+    const camera = {
+        angle: 0,
+        elevation: 75
+    };
+
+    // CONFIGURACIÓN INICIAL
+    willowModel.cameraOrbit = "0deg 75deg 110%";
+
+    // ANIMACIÓN DE SCROLL
+    const willowTimeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: ".willow-story",
+            start: "top top",
+            end: "+=2400",
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1
+        }
+    });
+
+    // ENTRADA Y CRECIMIENTO DEL MODELO
+    willowTimeline.to(willowModel, {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 3.5,
+        ease: "none"
+    }, 0);
+
+    // GIRO E INCLINACIÓN DE LA CÁMARA
+    willowTimeline.to(camera, {
+        angle: 450,
+        elevation: 10,
+        duration: 3.5,
+        ease: "none",
+        onUpdate: () => {
+            willowModel.cameraOrbit =
+                `${camera.angle}deg ${camera.elevation}deg 110%`;
+        }
+    }, 0);
+
+    // LADEO FINAL DEL MODELO
+    willowTimeline.to(willowModel, {
+        rotation: 10,
+        duration: 0.6,
+        ease: "none"
+    }, 3.5);
+
+    // ELEVACIÓN FINAL DEL MODELO
+    willowTimeline.to(willowModel, {
+        y: -35,
+        duration: 0.6,
+        ease: "none"
+    }, 3.5);
+
+    // APARICIÓN DEL TEXTO
+    willowTimeline.to(willowText, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "none"
+    }, 3.8);
+
+});
+
