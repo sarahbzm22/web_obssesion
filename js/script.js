@@ -15,6 +15,12 @@
     const intro = document.getElementById("intro-screen");
     const enterButton = document.getElementById("enter-button");
 
+    // Detectar si estamos en Home.
+    // Home tiene la sección con id="obsession".
+    const isHomePage = Boolean(
+        document.getElementById("obsession")
+    );
+
     const heroTitle = document.getElementById("hero-title");
     const heroKicker = document.querySelector(".hero-kicker");
     const heroSubtitle = document.querySelector(".hero-subtitle");
@@ -112,7 +118,9 @@
 
     function activateDevMode() {
 
-        intro.style.display = "none";
+        if (intro) {
+            intro.style.display = "none";
+        }
 
         if (window.gsap) {
 
@@ -154,6 +162,66 @@
 
         updateAudioControls();
 
+        if (window.ScrollTrigger) {
+            ScrollTrigger.refresh();
+        }
+    }
+
+    /* =========================================================
+       ACTIVAR DIRECTAMENTE CHARACTERS Y BEHIND
+       ========================================================= */
+
+    function activateSecondaryPage() {
+
+        // Ocultar la introducción si existe.
+        if (intro) {
+            intro.style.display = "none";
+        }
+
+        // Mostrar directamente el header y el reproductor.
+        if (window.gsap) {
+
+            gsap.set([header, audioPlayer], {
+                autoAlpha: 1,
+                pointerEvents: "auto"
+            });
+
+            gsap.set(heroTitle, {
+                autoAlpha: 1,
+                textShadow:
+                    "0 0 18px rgba(220,0,18,.7), 0 0 55px rgba(220,0,18,.45)"
+            });
+
+        } else {
+
+            header.style.visibility = "visible";
+            header.style.opacity = "1";
+            header.style.pointerEvents = "auto";
+
+            audioPlayer.style.visibility = "visible";
+            audioPlayer.style.opacity = "1";
+            audioPlayer.style.pointerEvents = "auto";
+
+            heroTitle.style.opacity = "1";
+
+            heroTitle.style.textShadow =
+                "0 0 18px rgba(220,0,18,.7), 0 0 55px rgba(220,0,18,.45)";
+        }
+
+        // Mantener la música pausada al entrar.
+        audio.pause();
+        audio.volume = 0.65;
+
+        // Desbloquear el scroll y arrancar Lenis.
+        if (lenis) {
+            lenis.start();
+        } else {
+            document.body.classList.remove("is-locked");
+        }
+
+        updateAudioControls();
+
+        // Actualizar las medidas de las animaciones.
         if (window.ScrollTrigger) {
             ScrollTrigger.refresh();
         }
@@ -333,10 +401,19 @@
        ACTIVACIÓN DEL MODO CORRESPONDIENTE
        ========================================================= */
 
-    if (DEV_MODE) {
-        activateDevMode();
+    if (isHomePage) {
+
+        // HOME: conservar la introducción original.
+        if (DEV_MODE) {
+            activateDevMode();
+        } else if (enterButton) {
+            enterButton.addEventListener("click", showWebsite);
+        }
+
     } else {
-        enterButton.addEventListener("click", showWebsite);
+
+        // CHARACTERS Y BEHIND: entrar directamente.
+        activateSecondaryPage();
     }
 
     /* =========================================================
@@ -1041,8 +1118,10 @@
 
 })();
 
-// SCROLL HORIZONTAL BEHIND
 
+/* =========================================================
+   SCROLL HORIZONTAL BEHIND
+   ========================================================= */
 
 (() => {
 
@@ -1124,7 +1203,6 @@
     });
 
 })();
-
 
 
 /* =========================================================
