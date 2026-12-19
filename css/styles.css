@@ -7,31 +7,140 @@
     font-display: swap;
 }
 
-/* MODELO 3D */
+/* ONE WISH WILLOW */
 
 .willow-model {
     transform-origin: center center;
 }
-
-/* TEXTO */
 
 .willow-text {
     transform: translateX(-50%);
 }
 
 .willow-text h2 {
-    animation: etherealFloat 3s ease-in-out infinite;
+    animation: wishBear 3s linear infinite;
+    transform-origin: center;
+    will-change: transform;
 }
 
-/* FLOTACIÓN ETÉREA */
+@keyframes wishBear {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
 
-@keyframes etherealFloat {
-    0%, 100% {
-        transform: translateY(0);
+    12.5% {
+        transform: translateY(-6px) rotate(0.5deg);
+    }
+
+    25% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+
+    37.5% {
+        transform: translateY(-18px) rotate(0.5deg);
     }
 
     50% {
-        transform: translateY(-13px);
+        transform: translateY(-22px) rotate(0deg);
+    }
+
+    62.5% {
+        transform: translateY(-18px) rotate(-0.5deg);
+    }
+
+    75% {
+        transform: translateY(-12px) rotate(-1deg);
+    }
+
+    87.5% {
+        transform: translateY(-6px) rotate(-0.5deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
     }
 }
+
+.willow-story {
+    background: linear-gradient(
+        to bottom,
+        #050505 0%,
+        #080505 35%,
+        #100707 50%,
+        #1c0808 65%,
+        #350909 78%,
+        #650909 100%
+    );
+}
+
+
+/* SECCIÓN POLAROID */
+
+.polaroid-section {
+    background-image: url(../media/img/home/BG_RED.png);
+    background-size: cover;
+    background-position: center;
+}
+
+/* ESCENA NO */
+
+.no-section {
+    background-image: url(../media/img/home/NO_BG.png);
+    background-size: cover;
+    background-position: center;
+}
+
+
+
+
+/* SECCIÓN COCHE */
+
+.car-section {
+    background-image: url(../media/img/home/CAR.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.car-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.modelo-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 35vw;
+    height: 80vh;
+    background: transparent;
+    transform-origin: center center;
+    --poster-color: transparent;
+}
+
+.mobile-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 20;
+    width: 90%;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* WHY DONT YOU LOVE ME */
+
+.love-section {
+    background: linear-gradient(
+        to bottom,
+        #650909 0%,
+        #350909 35%,
+        #1c0808 50%,
+        #100707 65%,
+        #080505 78%,
+        #050505 100%
+    );
+}
+
 
