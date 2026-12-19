@@ -70,7 +70,6 @@
         document.body.classList.add("is-locked");
     }
 
-
     /* =========================================================
        CONTROLES DE AUDIO
        ========================================================= */
@@ -1045,3 +1044,65 @@ willowModel.addEventListener("load", () => {
 
 });
 
+
+
+/* =========================================================
+   MENÚ RESPONSIVE (misma navegación en móvil y escritorio)
+   ========================================================= */
+
+(() => {
+    const menuButton = document.getElementById("boton-menu");
+    const menuNav = document.getElementById("nav-principal");
+
+    if (!menuButton || !menuNav) return;
+
+    const menuIcon = menuButton.querySelector("i");
+    const desktopBreakpoint = window.matchMedia("(min-width: 1024px)");
+
+    function openMenu() {
+        menuNav.classList.remove("max-h-0", "opacity-0");
+        menuNav.classList.add("max-h-[500px]", "opacity-100");
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Close menu");
+
+        if (menuIcon) {
+            menuIcon.classList.remove("fa-bars");
+            menuIcon.classList.add("fa-xmark");
+        }
+    }
+
+    function closeMenu() {
+        menuNav.classList.remove("max-h-[500px]", "opacity-100");
+        menuNav.classList.add("max-h-0", "opacity-0");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+
+        if (menuIcon) {
+            menuIcon.classList.remove("fa-xmark");
+            menuIcon.classList.add("fa-bars");
+        }
+    }
+
+    menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        isOpen ? closeMenu() : openMenu();
+    });
+
+    // Cerrar al elegir una sección.
+    menuNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    // Cerrar al pulsar Escape.
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+            closeMenu();
+            menuButton.focus();
+        }
+    });
+
+    // En escritorio la navegación siempre permanece visible y horizontal.
+    desktopBreakpoint.addEventListener("change", (event) => {
+        if (event.matches) closeMenu();
+    });
+})();
