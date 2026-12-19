@@ -1175,6 +1175,91 @@
 
 })();
 
+// SCROLL HORIZONTAL BEHIND
+
+
+(() => {
+
+    const gallerySection = document.querySelector("#photo-gallery");
+    const galleryTrack = document.querySelector(".gallery-scroll");
+
+    if (!gallerySection || !galleryTrack || !window.gsap || !window.ScrollTrigger) {
+        return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const galleryPhotos = gsap.utils.toArray(
+        gallerySection.querySelectorAll(".gallery-photo")
+    );
+
+    // CALCULAR EL RECORRIDO
+    const getScrollDistance = () => {
+        return galleryTrack.scrollWidth - gallerySection.clientWidth;
+    };
+
+    // OCULTAR FOTOGRAFÍAS
+    gsap.set(galleryPhotos, {
+        autoAlpha: 0
+    });
+
+    // ANIMACIÓN PRINCIPAL
+    const galleryTimeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: gallerySection,
+            start: "top top",
+            end: () => `+=${getScrollDistance()}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+        }
+    });
+
+    // MOVIMIENTO HORIZONTAL
+    galleryTimeline.to(galleryTrack, {
+        x: () => -getScrollDistance(),
+        ease: "none",
+        duration: 1
+    }, 0);
+
+    // APARICIÓN DE LAS FOTOGRAFÍAS
+    galleryPhotos.forEach((photo) => {
+
+        const revealPosition = () => {
+
+            const distance = getScrollDistance();
+
+            if (distance <= 0) return 0;
+
+            const photoPosition = photo.offsetLeft;
+
+            return Math.max(
+                0,
+                Math.min(
+                    0.94,
+                    (photoPosition - gallerySection.clientWidth * 0.8) / distance
+                )
+            );
+        };
+
+        galleryTimeline.to(photo, {
+            autoAlpha: 1,
+            duration: 0.035,
+            ease: "none"
+        }, revealPosition());
+
+    });
+
+    // ACTUALIZAR MEDIDAS
+    requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+    });
+
+})();
+
+
 
 /* =========================================================
    MENÚ RESPONSIVE
