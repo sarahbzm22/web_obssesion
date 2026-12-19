@@ -1,0 +1,255 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="OBSESSION — an immersive experience inspired by the film by Curry Barker.">
+
+
+    <title>OBSESSION | THE WEBSITE</title>
+
+
+    <link rel="icon" type="image/png" href="media/img/icons/favicon.png">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Indie+Flower&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+
+
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+    <!-- Lenis + CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+
+    <!-- Model Viewer -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/c3fd22b8e3.js" crossorigin="anonymous"></script>
+
+
+    <!-- Tailwind Theme -->
+    <style type="text/tailwindcss">
+        @theme static {
+            --color-1st: #050505;
+            --color-2nd: #c00000;
+            --color-3rd: #f5f5f5;
+            --color-4th: #090909;
+            --color-5th: #f9ebd8;
+            --color-6th: #650909;
+
+
+            --font-title: "Special Gothic Expanded One", system-ui, sans-serif;
+            --font-title2: "Indie Flower", cursive;
+            --font-text: "Geist", system-ui, sans-serif;
+            --font-details: "Futura Condensed Extra Bold", system-ui, sans-serif;
+        }
+    </style>
+
+
+</head>
+
+
+<body class="m-0 min-w-[320px] overflow-x-hidden bg-1st font-text text-3rd antialiased">
+
+
+    <!-- INTRO SCREEN -->
+    <div class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
+
+
+        <div class="flex w-full max-w-[38rem] flex-col items-center text-center">
+
+
+            <!-- Sound icons -->
+            <div class="mb-10 flex items-center justify-center gap-8" aria-hidden="true">
+
+                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/headphones.svg" alt="">
+
+                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/speaker.svg" alt="">
+            </div>
+
+            <h2 class="m-0 font-title text-2xl font-normal leading-none" id="intro-heading">
+
+                FOR A BETTER EXPERIENCE
+            </h2>
+
+
+            <p class="mb-10 mt-5 max-w-[25rem] text-[clamp(.85rem,2vw,1rem)] leading-relaxed text-[#aaa]">
+                Please turn up your volume and use headphones.
+            </p>
+
+
+            <button class="rounded-full inline-flex min-w-[13.5rem] items-center justify-between gap-4 bg-2nd/40 px-5 py-4 text-xs font-semibold tracking-[.15em] text-white transition-colors duration-300 hover:border-red-500 hover:bg-2nd" id="enter-button" type="button">
+                <span>CLICK TO ENTER</span>
+                <span class="text-base" aria-hidden="true">↗</span>
+            </button>
+
+
+            <p class="mt-9 text-[.55rem] text-[#666]">
+                SOUND ON RECOMMENDED
+            </p>
+
+
+        </div>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full flex-wrap items-center justify-between gap-4 px-5 py-6 opacity-0 lg:flex-nowrap lg:gap-8" id="site-header" aria-label="Main navigation">
+
+
+        <a class="rounded-full px-6 py-2 bg-2nd/40 font-details text-3rd font-black uppercase tracking-wide hover:bg-2nd transition-colors duration-300 md:px-10 md:py-4.5 md:text-xl lg:px-6 lg:py-2.5 lg:text-sm" href="index.html" aria-label="Obsession — Home">
+            OBSESSION
+        </a>
+
+        <!-- Botón del menú móvil -->
+        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Open menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-2nd/40 text-lg text-3rd backdrop-blur-md transition-colors duration-300 hover:bg-2nd md:h-14 md:w-14 md:text-xl lg:hidden">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <!-- Navegación única: desplegable en móvil y horizontal en escritorio -->
+        <nav id="nav-principal" class="order-last mt-2 max-h-0 w-full overflow-hidden opacity-0 transition-[max-height,opacity] duration-300 ease-in-out lg:order-none lg:mt-0 lg:max-h-none lg:w-auto lg:overflow-visible lg:opacity-100" aria-label="Main menu">
+            <ul id="menu" class="flex flex-col items-center gap-2 rounded-2xl bg-2nd/40 px-6 py-4 text-center shadow-2xl shadow-black/30 backdrop-blur-xl lg:flex-row lg:gap-8 lg:rounded-full lg:border-0 lg:bg-2nd/40 lg:px-6 lg:py-3 lg:shadow-none lg:backdrop-blur-none">
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="index.html">
+                        HOME
+                    </a>
+                </li>
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="characters.html">
+                        CHARACTERS
+                    </a>
+                </li>
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="behind.html">
+                        BEHIND
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- AUDIO PLAYER -->
+    <div class="audio-player invisible pointer-events-none fixed bottom-6 right-5 z-[50] flex flex-col items-center gap-2 opacity-0 lg:flex-row" id="audio-player" aria-label="Audio controls">
+        <audio
+            id="background-audio"
+            src="media/audio/forever.mp3"
+            loop
+            preload="none"
+        ></audio>
+      
+        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 md:text-2xl lg:h-11 lg:w-11 lg:text-base"
+            id="audio-play-button" type="button"
+            aria-label="Play music" title="Play music">
+            <span class="pause-symbol" aria-hidden="true">I I</span>
+            <span class="play-symbol" aria-hidden="true">▶</span>
+        </button>
+
+        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 lg:h-11 lg:w-11" id="audio-mute-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+            <span class="relative block h-5 w-5 md:h-8 md:w-8 lg:h-5 lg:w-5" aria-hidden="true">
+
+                <img class="block h-full w-full invert" src="media/img/icons/speaker.svg" alt="">
+
+                <span class="mute-slash absolute left-[-10%] top-1/2 h-0.5 w-[125%] -rotate-45 bg-2nd opacity-0 transition-opacity duration-200"></span>
+
+            </span>
+        </button>
+
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+
+        <!-- HOME / HERO -->
+        <section class="behind-head-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st" id="home" aria-labelledby="hero-title">
+
+            <!-- Red TV static shader -->
+            <canvas class="pointer-events-none absolute inset-0 z-[-1] block h-full w-full bg-transparent" id="tv-static" aria-hidden="true"></canvas>
+
+            <!-- Hero text -->
+            <div class="relative z-10 px-4 py-24 text-center">
+                <p class="hero-kicker mb-6 text-3rd/70 font-text">
+                    TAKE A DEEPER LOOK
+                </p>
+                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
+                    BEHIND
+                </h1>
+                <p class="hero-subtitle mt-7 text-3rd/70 font-text">
+                    THE SCENES
+                </p>
+            </div>
+        </section>
+
+
+        <!-- DIRECTOR -->
+
+        <section class="relative w-full h-screen bg-1st">
+            <div class="w-full h-full flex items-center justify-between">
+                <div class="w-1/2 h-full flex flex-col justify-center px-[8vw]">
+                    <h1 class="text-2nd text-[4vw] font-title whitespace-nowrap">CURRY BARKER</h1>
+                    <h2 class="text-2nd text-[1.5rem] mb-[2vw] font-title whitespace-nowrap">THE MIND BEHIND OBSESSION, THE DIRECTOR</h2>
+                    <p class="text-3rd text-[0.9vw] leading-relaxed max-w-full font-text">
+                    Curry Barker is an American filmmaker, writer and actor from Mobile, Alabama, known for his distinctive approach to horror. He began making short films and comedy sketches with his creative partner Cooper Tomlinson, later gaining recognition through their YouTube channel That’s a Bad Idea and projects such as The Chair and Milk & Serial (2024). His breakthrough came with Obsession (2026), his first major feature film, which he wrote, directed and edited. His work explores the darker side of human relationships, blending psychological tension, supernatural horror and unsettling everyday situations.
+                    </p>
+                </div>
+
+                <div class="w-1/2 h-full flex items-center justify-center">
+                    <div class="relative w-[60%]">
+                        <img src="media/img/director/DIRECTOR_MAIN.webp"
+                            class="w-full h-auto object-contain"
+                            alt="Curry">
+                        <img src="media/img/director/DIRECTOR_2.jpg"
+                            class="absolute w-[35%] h-auto object-contain bottom-[8%] left-[-10%]"
+                            alt="Curry detail">
+                        <img src="media/img/director/DIRECTOR_3.jpg"
+                            class="absolute w-[27%] h-auto object-contain bottom-[-5%] right-[-8%]"
+                            alt="Curry detail">
+                        <img src="media/img/director/DIRECTOR_4.jpg"
+                            class="absolute w-[30%] h-auto object-contain top-[18%] right-[-9%]"
+                            alt="Curry detail">
+                    </div>
+                </div>
+        </section>
+
+    </main>
+
+
+    <footer>
+
+
+    </footer>
+
+
+    <!-- LIBRARIES -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+   
+
+
+</body>
+</html>
+
+
+

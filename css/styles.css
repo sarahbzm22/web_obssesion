@@ -143,4 +143,36 @@
     );
 }
 
+/* CHARACTERS */
+
+.characters-head-section {
+    background-image: url(../media/img/characters/head-c.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.c {
+    animation: polaroidFloat 2s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes polaroidFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2vh);
+    }
+}
+
+/* BEHIND */
+
+.behind-head-section {
+    background-image: url(../media/img/making_of/head-b.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
