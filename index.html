@@ -1,8 +1,5 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -10,35 +7,27 @@
     <meta name="theme-color" content="#050505">
     <meta name="description" content="OBSESSION — an immersive experience inspired by the film by Curry Barker.">
 
-
     <title>OBSESSION | THE WEBSITE</title>
 
-
     <link rel="icon" type="image/png" href="media/img/icons/favicon.png">
-
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Indie+Flower&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 
-
     <!-- Tailwind CSS v4 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
 
     <!-- Lenis + CSS -->
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
     <link rel="stylesheet" href="css/styles.css">
 
-
     <!-- Model Viewer -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 
-
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/c3fd22b8e3.js" crossorigin="anonymous"></script>
-
 
     <!-- Tailwind Theme -->
     <style type="text/tailwindcss">
@@ -49,307 +38,327 @@
             --color-4th: #090909;
             --color-5th: #f9ebd8;
 
-
             --font-title: "Special Gothic Expanded One", system-ui, sans-serif;
             --font-title2: "Indie Flower", cursive;
             --font-text: "Geist", system-ui, sans-serif;
             --font-details: "Futura Condensed Extra Bold", system-ui, sans-serif;
         }
     </style>
-
-
 </head>
-
 
 <body class="m-0 min-w-[320px] overflow-x-hidden bg-1st font-text text-3rd antialiased">
 
-
     <!-- INTRO SCREEN -->
-    <div class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
-
+    <div class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8"
+        id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
 
         <div class="flex w-full max-w-[38rem] flex-col items-center text-center">
 
-
             <!-- Sound icons -->
             <div class="mb-10 flex items-center justify-center gap-8" aria-hidden="true">
-
                 <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/headphones.svg" alt="">
-
                 <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/speaker.svg" alt="">
             </div>
 
             <h2 class="m-0 font-title text-2xl font-normal leading-none" id="intro-heading">
-
                 FOR A BETTER EXPERIENCE
             </h2>
-
 
             <p class="mb-10 mt-5 max-w-[25rem] text-[clamp(.85rem,2vw,1rem)] leading-relaxed text-[#aaa]">
                 Please turn up your volume and use headphones.
             </p>
 
-
-            <button class="rounded-full inline-flex min-w-[13.5rem] items-center justify-between gap-4 bg-2nd/40 px-5 py-4 text-xs font-semibold tracking-[.15em] text-white transition-colors duration-300 hover:border-red-500 hover:bg-2nd" id="enter-button" type="button">
+            <button class="inline-flex min-w-[13.5rem] items-center justify-between gap-4 rounded-full bg-2nd/40 px-5 py-4 text-xs font-semibold tracking-[.15em] text-white transition-colors duration-300 hover:border-red-500 hover:bg-2nd"
+                id="enter-button" type="button">
                 <span>CLICK TO ENTER</span>
                 <span class="text-base" aria-hidden="true">↗</span>
             </button>
 
-
             <p class="mt-9 text-[.55rem] text-[#666]">
                 SOUND ON RECOMMENDED
             </p>
-
-
         </div>
     </div>
 
-
     <!-- HEADER -->
-    <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full flex-wrap items-center justify-between gap-4 px-5 py-6 opacity-0 lg:flex-nowrap lg:gap-8" id="site-header" aria-label="Main navigation">
+    <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full flex-wrap items-center justify-between gap-4 px-5 py-6 opacity-0 lg:flex-nowrap lg:gap-8"
+        id="site-header" aria-label="Main navigation">
 
-
-        <a class="rounded-full px-6 py-2 bg-2nd/40 font-details text-3rd font-black uppercase tracking-wide hover:bg-2nd transition-colors duration-300 md:px-10 md:py-4.5 md:text-xl lg:px-6 lg:py-2.5 lg:text-sm" href="index.html" aria-label="Obsession — Home">
+        <a class="rounded-full bg-2nd/40 px-6 py-2 font-details font-black uppercase tracking-wide text-3rd transition-colors duration-300 hover:bg-2nd md:px-10 md:py-4.5 md:text-xl lg:px-6 lg:py-2.5 lg:text-sm"
+            href="index.html" aria-label="Obsession — Home">
             OBSESSION
         </a>
 
         <!-- Botón del menú móvil -->
-        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Open menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-2nd/40 text-lg text-3rd backdrop-blur-md transition-colors duration-300 hover:bg-2nd md:h-14 md:w-14 md:text-xl lg:hidden">
+        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="nav-principal"
+            aria-label="Open menu"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-2nd/40 text-lg text-3rd backdrop-blur-md transition-colors duration-300 hover:bg-2nd md:h-14 md:w-14 md:text-xl lg:hidden">
             <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
 
-        <!-- Navegación única: desplegable en móvil y horizontal en escritorio -->
-        <nav id="nav-principal" class="order-last mt-2 max-h-0 w-full overflow-hidden opacity-0 transition-[max-height,opacity] duration-300 ease-in-out lg:order-none lg:mt-0 lg:max-h-none lg:w-auto lg:overflow-visible lg:opacity-100" aria-label="Main menu">
-            <ul id="menu" class="flex flex-col items-center gap-2 rounded-2xl bg-2nd/40 px-6 py-4 text-center shadow-2xl shadow-black/30 backdrop-blur-xl lg:flex-row lg:gap-8 lg:rounded-full lg:border-0 lg:bg-2nd/40 lg:px-6 lg:py-3 lg:shadow-none lg:backdrop-blur-none">
+        <!-- Navegación única -->
+        <nav id="nav-principal"
+            class="order-last mt-2 max-h-0 w-full overflow-hidden opacity-0 transition-[max-height,opacity] duration-300 ease-in-out lg:order-none lg:mt-0 lg:max-h-none lg:w-auto lg:overflow-visible lg:opacity-100"
+            aria-label="Main menu">
+
+            <ul id="menu"
+                class="flex flex-col items-center gap-2 rounded-2xl bg-2nd/40 px-6 py-4 text-center shadow-2xl shadow-black/30 backdrop-blur-xl lg:flex-row lg:gap-8 lg:rounded-full lg:border-0 lg:bg-2nd/40 lg:px-6 lg:py-3 lg:shadow-none lg:backdrop-blur-none">
+
                 <li>
-                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="index.html">
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0"
+                        href="index.html">
                         HOME
                     </a>
                 </li>
+
                 <li>
-                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="characters.html">
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0"
+                        href="characters.html">
                         CHARACTERS
                     </a>
                 </li>
+
                 <li>
-                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="behind.html">
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0"
+                        href="behind.html">
                         BEHIND
                     </a>
                 </li>
+
             </ul>
         </nav>
     </header>
 
-
     <!-- AUDIO PLAYER -->
-    <div class="audio-player invisible pointer-events-none fixed bottom-6 right-5 z-[50] flex flex-col items-center gap-2 opacity-0 lg:flex-row" id="audio-player" aria-label="Audio controls">
-        <audio
-            id="background-audio"
-            src="media/audio/forever.mp3"
-            loop
-            preload="none"
-        ></audio>
-      
+    <div class="audio-player invisible pointer-events-none fixed bottom-6 right-5 z-[50] flex flex-col items-center gap-2 opacity-0 lg:flex-row"
+        id="audio-player" aria-label="Audio controls">
+
+        <audio id="background-audio" src="media/audio/forever.mp3" loop preload="none"></audio>
+
         <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 md:text-2xl lg:h-11 lg:w-11 lg:text-base"
-            id="audio-play-button" type="button"
-            aria-label="Play music" title="Play music">
+            id="audio-play-button" type="button" aria-label="Play music" title="Play music">
             <span class="pause-symbol" aria-hidden="true">I I</span>
             <span class="play-symbol" aria-hidden="true">▶</span>
         </button>
 
-        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 lg:h-11 lg:w-11" id="audio-mute-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 lg:h-11 lg:w-11"
+            id="audio-mute-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+
             <span class="relative block h-5 w-5 md:h-8 md:w-8 lg:h-5 lg:w-5" aria-hidden="true">
-
                 <img class="block h-full w-full invert" src="media/img/icons/speaker.svg" alt="">
-
                 <span class="mute-slash absolute left-[-10%] top-1/2 h-0.5 w-[125%] -rotate-45 bg-2nd opacity-0 transition-opacity duration-200"></span>
-
             </span>
         </button>
-
-
     </div>
-
 
     <!-- MAIN CONTENT -->
     <main>
 
-
         <!-- HOME / HERO -->
-        <section class="hero-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st" id="home" aria-labelledby="hero-title">
-
+        <section id="obsession"
+            class="hero-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st"
+            aria-labelledby="hero-title">
 
             <!-- Red TV static shader -->
-            <canvas class="pointer-events-none absolute inset-0 z-[-1] block h-full w-full bg-transparent" id="tv-static" aria-hidden="true"></canvas>
-
-
-            <!-- Dark vignette -->
-            <!-- <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.35)_100%)]" aria-hidden="true"
-            ></div> -->
-
+            <canvas class="pointer-events-none absolute inset-0 z-[-1] block h-full w-full bg-transparent"
+                id="tv-static" aria-hidden="true"></canvas>
 
             <!-- Hero text -->
             <div class="relative z-10 px-4 py-24 text-center">
 
-
-                <p class="hero-kicker mb-6 text-3rd/70 font-text">
+                <p class="hero-kicker mb-6 font-text text-3rd/70">
                     A WISH CAN CHANGE EVERYTHING
                 </p>
 
-
-                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
+                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]"
+                    id="hero-title">
                     OBSESSION
                 </h1>
 
-
-                <p class="hero-subtitle mt-7 text-3rd/70 font-text">
+                <p class="hero-subtitle mt-7 font-text text-3rd/70">
                     HOW FAR WOULD YOU GO TO BE LOVED?
                 </p>
-
-
             </div>
 
-
             <!-- Scroll hint -->
-            <span class="absolute bottom-32 left-1/2 z-20 flex -translate-x-1/2 items-center font-text gap-3 whitespace-nowrap text-3rd/60" aria-hidden="true">
+            <span class="absolute bottom-32 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap font-text text-3rd/60"
+                aria-hidden="true">
                 SCROLL TO EXPERIENCE
                 <span class="text-base text-2nd">↓</span>
             </span>
-
-
         </section>
-
 
         <!-- ONE WISH WILLOW SECTION -->
+        <section id="wish" class="willow-story relative h-screen w-full bg-4th">
 
-        <section class="willow-story relative w-full h-screen bg-4th">
-            <div class="willow-stage relative w-full h-full overflow-hidden">
+            <div class="willow-stage relative h-full w-full overflow-hidden">
+
                 <!-- MODELO 3D -->
-                <model-viewer id="willow-model" class="willow-model absolute z-10 w-[95vw] h-[95vw] top-[38%] left-[50%] bg-transparent opacity-0 lg:w-[60vw] lg:h-[60vw] lg:top-[47%]" src="media/3d/one_wish_willow_package.glb" orientation="90deg 0deg 0deg" camera-orbit="0deg 75deg 110%" field-of-view="30deg" shadow-intensity="1" tone-mapping="neutral" disable-zoom>
+                <model-viewer id="willow-model"
+                    class="willow-model absolute left-[50%] top-[38%] z-10 h-[95vw] w-[95vw] bg-transparent opacity-0 lg:top-[47%] lg:h-[60vw] lg:w-[60vw]"
+                    src="media/3d/one_wish_willow_package.glb"
+                    orientation="90deg 0deg 0deg"
+                    camera-orbit="0deg 75deg 110%"
+                    field-of-view="30deg"
+                    shadow-intensity="1"
+                    tone-mapping="neutral"
+                    disable-zoom>
                 </model-viewer>
+
                 <!-- TEXTO -->
-                <div class="willow-text absolute z-20 w-11/12 text-center top-[73%] left-[50%] opacity-0 lg:top-[76%]">
+                <div class="willow-text absolute left-[50%] top-[73%] z-20 w-11/12 text-center opacity-0 lg:top-[76%]">
                     <div class="willow-text-inner">
-                    <h2 class="text-5th text-[1.5rem] font-title mb-1rem">"I WISH NIKKI FREEMAN LOVED ME MORE THAN <br> ANYONE IN THE ENTIRE WORLD"</h2>
+                        <h2 class="mb-1rem font-title text-[1.5rem] text-5th">
+                            "I WISH NIKKI FREEMAN LOVED ME MORE THAN <br>
+                            ANYONE IN THE ENTIRE WORLD"
+                        </h2>
+                    </div>
                 </div>
+
             </div>
         </section>
-
 
         <!-- NIKKI POLAROID -->
+        <section id="polaroid"
+            class="polaroid-section relative h-screen w-full overflow-hidden">
 
-         <section class="polaroid-section w-full h-screen">
-            <div class="polaroid-scroll relative w-full h-full overflow-hidden">
+            <div class="polaroid-scroll relative w-[360vw] md:w-[330vw] lg:w-[210vw] h-full overflow-hidden bg-[url('media/img/home/BG_RED.png')] bg-repeat-x bg-[length:100vw_100%]">
+
+                <!-- FRASE 1 -->
+                <p class="polaroid-phrase absolute left-[5%] top-[20%] w-[42vw] -rotate-6 font-title2 text-3xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[35vw] md:text-5xl lg:w-[30vw] lg:text-6xl">
+                    I LOVE YOU SO SO SO SO SO MUCH.
+                </p>
+
+                <!-- FRASE 2 -->
+                <p class="polaroid-phrase absolute left-[13%] top-[77%] w-[35vw] rotate-3 font-title2 text-2xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[30vw] md:text-4xl lg:w-[25vw] lg:text-5xl">
+                    YOU CAN STAY FOREVER.
+                </p>
+
+                <!-- FRASE 3 -->
+                <p class="polaroid-phrase absolute left-[22%] top-[40%] w-[35vw] -rotate-3 font-title2 text-3xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[30vw] md:text-5xl lg:w-[25vw] lg:left-[24%] lg:top-[36%] lg:text-6xl">
+                    YOU BELONG TO ME.
+                </p>
+
+                <!-- FRASE 4 -->
+                <p class="polaroid-phrase absolute left-[35%] top-[59%] w-[42vw] rotate-2 font-title2 text-2xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[35vw] md:text-4xl lg:w-[30vw] lg:text-5xl">
+                    I'LL BE ANYTHING YOU WANT ME TO BE.
+                </p>
+
+                <!-- FRASE 5 -->
+                <p class="polaroid-phrase absolute left-[45%] top-[20%] w-[40vw] -rotate-6 font-title2 text-2xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[35vw] md:text-5xl lg:w-[30vw] lg:left-[47%] lg:text-6xl">
+                    NO ONE WILL LOVE YOU LIKE I DO.
+                </p>
+
+                <!-- FRASE 6 -->
+                <p class="polaroid-phrase absolute left-[54%] top-[77%] w-[32vw] rotate-6 font-title2 text-2xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[28vw] md:text-4xl lg:w-[24vw] lg:left-[55%] lg:text-5xl">
+                    I'M YOUR FREAKY NIKKI.
+                </p>
+
+                <!-- FRASE 7 -->
+                <p class="polaroid-phrase absolute left-[61%] top-[42%] w-[35vw] -rotate-3 font-title2 text-2xl leading-none text-3rd text-center opacity-0 drop-shadow-lg md:w-[30vw] md:text-4xl lg:w-[25vw] lg:top-[35%] lg:left-[64%] lg:text-5xl">
+                    I CAN'T LET YOU GO.
+                </p>
+
+                <!-- POLAROID FINAL -->
+                <img class="polaroid-image absolute left-[75%] top-[51%] w-[83vw] md:w-[42vw] lg:w-[38vw] -translate-y-1/2 rotate-3 object-contain opacity-0 drop-shadow-2xl lg:left-[79%] lg:top-[51%] lg:w-[38vw]" src="media/img/home/not_me.png" alt="Nikki Freeman Polaroid">
+
             </div>
         </section>
-
 
         <!-- NO SCENE -->
+        <section id="no" class="no-section h-screen w-full">
 
-         <section class="no-section w-full h-screen">
-            <div class="no-scroll relative w-full h-full overflow-hidden flex items-center justify-center">
-                <img class="nikki-1 w-[37vw] h-auto self-end" src="media/img/home/NO1_NIKKI.png">
+            <div class="no-scroll relative flex h-full w-full items-center justify-center overflow-hidden">
+                <img class="nikki-1 h-auto w-[100vw] self-end lg:w-[33vw]"
+                    src="media/img/home/NO1_NIKKI.png"
+                    alt="">
             </div>
         </section>
 
-
         <!-- CAR AND PHONE SECTION -->
+        <section id="car" class="car-section h-screen w-full">
 
-        <section class="car-section w-full h-screen">
-            <div class="car-stage relative w-full h-full overflow-hidden">
+            <div class="car-stage relative h-full w-full overflow-hidden">
+
                 <!-- MODELO 3D -->
-                <model-viewer id="mi-modelo" src="media/3d/mobile_phone.glb" class="modelo-3d" camera-orbit="0deg 75deg 110%" field-of-view="30deg" tone-mapping="neutral" shadow-intensity="1" disable-zoom> </model-viewer>
+                <model-viewer id="mi-modelo"
+                    src="media/3d/mobile_phone.glb"
+                    class="modelo-3d"
+                    camera-orbit="0deg 75deg 110%"
+                    field-of-view="30deg"
+                    tone-mapping="neutral"
+                    shadow-intensity="1"
+                    disable-zoom>
+                </model-viewer>
+
                 <div class="mobile-text absolute z-20 w-11/12 text-center">
                     <div class="mobile-text-inner">
                         <p>IS HER LOVE REAL?</p>
-                        <p>JUST BECAUSE YOU CHOSE THIS <br> FOR HER DOESN'T MAKE IT LESS REAL</p>
+                        <p>
+                            JUST BECAUSE YOU CHOSE THIS <br>
+                            FOR HER DOESN'T MAKE IT LESS REAL
+                        </p>
                     </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- WHY DONT YOY LOVE ME -->
+        <!-- WHY DON'T YOU LOVE ME -->
+        <section id="love" class="love-section h-screen w-full">
 
-        <section class="love-section w-full h-screen">
-            <div class="love-stage relative w-full h-full overflow-hidden">
+            <div class="love-stage relative h-full w-full overflow-hidden">
             </div>
         </section>
-
-
-        <!-- TEMPORARY CHARACTERS SECTION -->
-        <section class="flex min-h-[75svh] flex-col items-center justify-center bg-4th px-6 py-24 text-center" id="characters">
-
-
-            <p class="mb-4 text-[#888]">
-                THE PEOPLE IN THIS STORY
-            </p>
-
-
-            <h2 class="m-0 font-title text-[clamp(2.2rem,8vw,6rem)] font-normal">
-                CHARACTERS
-            </h2>
-
-
-        </section>
-
-
-        <!-- TEMPORARY BEHIND THE MOVIE SECTION -->
-        <section class="flex min-h-[75svh] flex-col items-center justify-center bg-[#101010] px-6 py-24 text-center" id="behind">
-
-
-            <p class="mb-4 text-[#888]">
-                A LOOK BEHIND THE SCENES
-            </p>
-
-
-            <h2 class="m-0 font-title text-[clamp(2.2rem,8vw,6rem)] font-normal">
-                BEHIND THE MOVIE
-            </h2>
-
-
-        </section>
-
 
     </main>
 
+    <!-- INDICADORES DE SECCIONES -->
+    <nav id="indicadores-secciones"
+        aria-label="Navegación por secciones"
+        class="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center justify-center gap-3 rounded-full bg-1st px-6 py-4 md:gap-3 md:px-8 md:py-6 lg:gap-4 lg:px-6 lg:py-4">
 
-    <!-- Indicadores de secciones -->
-    <nav id="indicadores-secciones" aria-label="Navegación por secciones" class="rounded-full bg-1st px-6 py-4 fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-3 md:px-8 md:py-6 lg:px-6 lg:py-4 lg:gap-4">
-        <a href="#inicio" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Inicio" aria-current="location">
+        <a href="#obsession"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a Inicio" aria-current="location">
         </a>
-        <a href="#about" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Sobre Nosotros">
+
+        <a href="#wish"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a One Wish Willow">
         </a>
-        <a href="#ofertas" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Ofertas">
+
+        <a href="#polaroid"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a Polaroid">
         </a>
-        <a href="#galeria" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Galería">
+
+        <a href="#no"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a No">
         </a>
-        <a href="#contacto" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Contáctanos">
+
+        <a href="#car"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a Car">
         </a>
-        <a href="#visita" class="w-4 h-4 rounded-full border-[2px] border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd" aria-label="Ir a Visítanos">
+
+        <a href="#love"
+            class="h-4 w-4 rounded-full border-2 border-3rd bg-transparent transition-colors duration-300 aria-[current=location]:bg-3rd"
+            aria-label="Ir a Love">
         </a>
     </nav>
 
-
     <footer>
-
-
     </footer>
 
-
     <!-- LIBRARIES -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 
-
-    <!-- Custom JavaScript -->
+    <!-- CUSTOM JAVASCRIPT -->
     <script src="js/script.js"></script>
-   
-
 
 </body>
 </html>
-
-
-
