@@ -50,35 +50,18 @@
 <body class="m-0 min-w-[320px] overflow-x-hidden bg-1st font-text text-3rd antialiased">
 
     <!-- INTRO SCREEN -->
-    <div
-        class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8"
-        id="intro-screen"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="intro-heading"
-    >
+    <div class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
 
         <div class="flex w-full max-w-[38rem] flex-col items-center text-center">
 
             <!-- Sound icons -->
             <div class="mb-10 flex items-center justify-center gap-8" aria-hidden="true">
-                <img
-                    class="block h-auto w-[5em] opacity-90 invert"
-                    src="media/img/icons/headphones.svg"
-                    alt=""
-                >
+                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/headphones.svg" alt="">
 
-                <img
-                    class="block h-auto w-[5em] opacity-90 invert"
-                    src="media/img/icons/speaker.svg"
-                    alt=""
-                >
+                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/speaker.svg" alt="">
             </div>
 
-            <h2
-                class="m-0 font-title text-2xl font-normal leading-none"
-                id="intro-heading"
-            >
+            <h2 class="m-0 font-title text-2xl font-normal leading-none" id="intro-heading">
                 FOR A BETTER EXPERIENCE
             </h2>
 
@@ -99,30 +82,36 @@
     </div>
 
     <!-- HEADER -->
-    <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full items-center justify-between gap-8 px-5 py-6 opacity-0" id="site-header" aria-label="Main navigation">
+    <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full flex-wrap items-center justify-between gap-4 px-5 py-6 opacity-0 lg:flex-nowrap lg:gap-8" id="site-header" aria-label="Main navigation">
 
         <a class="rounded-full px-6 py-2 bg-2nd/40 font-details text-3rd font-black uppercase tracking-wide hover:bg-2nd transition-colors duration-300 md:px-10 md:py-4.5 md:text-xl lg:px-6 lg:py-2.5 lg:text-sm" href="index.html" aria-label="Obsession — Home">
             OBSESSION
         </a>
 
-        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" class="rounded-full border-2 border-primero px-[0.6rem] py-1 text-md text-primero bg-cuarto hover:bg-primero hover:text-cuarto transition-colors duration-300 md:px-[0.7rem] md:text-2xl lg:hidden lg:bg-transparent">
-            <i class="fa-solid fa-bars"></i>
+        <!-- Botón del menú móvil -->
+        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Open menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-2nd/40 text-lg text-3rd backdrop-blur-md transition-colors duration-300 hover:bg-2nd md:h-14 md:w-14 md:text-xl lg:hidden">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
 
-        <nav class="rounded-full px-6 py-3 bg-2nd/40 flex items-center gap-4 md:gap-10 md:px-10 md:py-5 lg:px-6 lg:py-3" aria-label="Main menu">
-
-            <a class="relative text-3rd text-xs font-black tracking-wider transition-colors duration-300 hover:text-3rd after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 md:text-xl lg:text-xs" href="index.html">
-                HOME
-            </a>
-
-            <a class="relative text-3rd text-xs font-black tracking-wider transition-colors duration-300 hover:text-3rd after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 md:text-xl lg:text-xs" href="characters.html">
-                CHARACTERS
-            </a>
-
-            <a class="relative text-3rd text-xs font-black tracking-wider transition-colors duration-300 hover:text-3rd after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 md:text-md lg:text-xs" href="behind.html">
-                BEHIND
-            </a>
-
+        <!-- Navegación única: desplegable en móvil y horizontal en escritorio -->
+        <nav id="nav-principal" class="order-last mt-2 max-h-0 w-full overflow-hidden opacity-0 transition-[max-height,opacity] duration-300 ease-in-out lg:order-none lg:mt-0 lg:max-h-none lg:w-auto lg:overflow-visible lg:opacity-100" aria-label="Main menu">
+            <ul id="menu" class="flex flex-col items-center gap-2 rounded-2xl bg-2nd/40 px-6 py-4 text-center shadow-2xl shadow-black/30 backdrop-blur-xl lg:flex-row lg:gap-8 lg:rounded-full lg:border-0 lg:bg-2nd/40 lg:px-6 lg:py-3 lg:shadow-none lg:backdrop-blur-none">
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="index.html">
+                        HOME
+                    </a>
+                </li>
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="characters.html">
+                        CHARACTERS
+                    </a>
+                </li>
+                <li>
+                    <a class="relative block py-3 text-xs font-black tracking-wider text-3rd transition-colors duration-300 hover:text-3rd after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-3rd after:content-[''] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 lg:after:-bottom-0.5 lg:py-0" href="behind.html">
+                        BEHIND
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
@@ -135,32 +124,17 @@
             preload="none"
         ></audio>
 
-        <button
-            class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 md:text-2xl lg:h-11 lg:w-11 lg:text-base"
-            id="audio-play-button"
-            type="button"
-            aria-label="Play music"
-            title="Play music"
-        >
+        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 md:text-2xl lg:h-11 lg:w-11 lg:text-base"
+            id="audio-play-button" type="button"
+            aria-label="Play music" title="Play music">
             <span class="pause-symbol" aria-hidden="true">I I</span>
             <span class="play-symbol" aria-hidden="true">▶</span>
         </button>
 
-        <button
-            class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 lg:h-11 lg:w-11"
-            id="audio-mute-button"
-            type="button"
-            aria-label="Mute sound"
-            aria-pressed="false"
-            title="Mute sound"
-        >
+        <button class="grid h-11 w-11 place-items-center rounded-full bg-2nd/40 text-3rd backdrop-blur-md transition-colors hover:bg-2nd md:h-18 md:w-18 lg:h-11 lg:w-11" id="audio-mute-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
             <span class="relative block h-5 w-5 md:h-8 md:w-8 lg:h-5 lg:w-5" aria-hidden="true">
 
-                <img
-                    class="block h-full w-full invert"
-                    src="media/img/icons/speaker.svg"
-                    alt=""
-                >
+                <img class="block h-full w-full invert" src="media/img/icons/speaker.svg" alt="">
 
                 <span
                     class="mute-slash absolute left-[-10%] top-1/2 h-0.5 w-[125%] -rotate-45 bg-2nd opacity-0 transition-opacity duration-200"
@@ -175,18 +149,10 @@
     <main>
 
         <!-- HOME / HERO -->
-        <section
-            class="hero-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st"
-            id="home"
-            aria-labelledby="hero-title"
-        >
+        <section class="hero-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st" id="home" aria-labelledby="hero-title">
 
             <!-- Red TV static shader -->
-            <canvas
-                class="pointer-events-none absolute inset-0 z-[-1] block h-full w-full bg-transparent"
-                id="tv-static"
-                aria-hidden="true"
-            ></canvas>
+            <canvas class="pointer-events-none absolute inset-0 z-[-1] block h-full w-full bg-transparent" id="tv-static" aria-hidden="true"></canvas>
 
             <!-- Dark vignette -->
             <!-- <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.35)_100%)]" aria-hidden="true"
@@ -292,7 +258,7 @@
     </footer>
 
     <!-- LIBRARIES -->
-     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
