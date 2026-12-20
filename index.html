@@ -143,10 +143,12 @@
         </button>
     </div>
 
-    <!-- MAIN CONTENT -->
     <main>
 
-        <!-- HOME / HERO -->
+
+        <!-- CABECERA -->
+
+
         <section id="obsession"
             class="hero-section isolate relative grid min-h-svh place-items-center overflow-hidden bg-1st"
             aria-labelledby="hero-title">
@@ -177,7 +179,10 @@
             </span>
         </section>
 
+
         <!-- ONE WISH WILLOW SECTION -->
+
+
         <section id="wish" class="willow-story relative h-screen w-full bg-4th">
 
             <div class="willow-stage relative h-full w-full overflow-hidden">
@@ -205,7 +210,10 @@
             </div>
         </section>
 
+
         <!-- NIKKI POLAROID -->
+
+
         <section id="polaroid"
             class="polaroid-section relative h-screen w-full overflow-hidden">
 
@@ -245,22 +253,22 @@
             </div>
         </section>
 
+
         <!-- NO SCENE -->
+
+
         <section id="no" class="relative h-screen w-full overflow-hidden bg-1st">
 
             <div class="no-stage relative isolate flex h-full w-full items-end justify-center overflow-hidden touch-pan-y">
 
-                <!-- NIKKI OSCURA: imagen inferior -->
                 <img class="nikki-2 absolute bottom-0 left-1/2 z-10 h-[115%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom sm:h-[120%] md:h-[125%] lg:h-[125%]"
                     src="media/img/home/NO2_NIKKI.png"
                     alt="Nikki Freeman, su versión oscura">
 
-                <!-- NIKKI ORIGINAL: imagen superior con máscara de franjas -->
                 <img class="nikki-1 absolute bottom-0 left-1/2 z-20 h-[115%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom sm:h-[120%] md:h-[125%] lg:h-[125%]"
                     src="media/img/home/NO1_NIKKI.png"
                     alt="Nikki Freeman">
 
-                <!-- Máscara SVG: las franjas negras revelan a Nikki oscura -->
                 <svg class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
                     <defs>
                         <mask id="no-glitch-mask"
@@ -276,7 +284,6 @@
                     </defs>
                 </svg>
 
-                <!-- Estática animada -->
                 <canvas id="no-static"
                     class="pointer-events-none absolute inset-0 z-30 block h-full w-full"
                     aria-hidden="true"></canvas>
@@ -284,43 +291,51 @@
             </div>
         </section>
 
+
         <!-- CAR AND PHONE SECTION -->
-        <section id="car" class="car-section h-screen w-full">
 
-            <div class="car-stage relative h-full w-full overflow-hidden">
 
-                <model-viewer id="mi-modelo"
-                    src="media/3d/mobile_phone.glb"
-                    class="modelo-3d"
-                    camera-orbit="0deg 75deg 110%"
-                    field-of-view="30deg"
-                    tone-mapping="neutral"
-                    shadow-intensity="1"
-                    disable-zoom>
-                </model-viewer>
-
-                <div class="mobile-text absolute z-20 w-11/12 text-center">
-                    <div class="mobile-text-inner">
-                        <p>IS HER LOVE REAL?</p>
-                        <p>
-                            JUST BECAUSE YOU CHOSE THIS <br>
-                            FOR HER DOESN'T MAKE IT LESS REAL
-                        </p>
-                    </div>
+        <section id="car" class="relative w-full h-screen overflow-hidden bg-cover bg-center bg-no-repeat car-section">
+            <div class="relative w-full h-full overflow-hidden">
+                <div class="absolute w-[45vw] h-screen top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 phone-container">
+                    <model-viewer
+                        id="mi-modelo"
+                        src="media/3d/mobile_phone.glb"
+                        loading="eager"
+                        reveal="auto"
+                        tone-mapping="neutral"
+                        shadow-intensity="1"
+                        interaction-prompt="none"
+                        disable-zoom
+                        field-of-view="10deg"
+                        class="block w-full h-full bg-transparent phone-model">
+                    </model-viewer>
                 </div>
 
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[20vw] flex flex-col items-center justify-center gap-[5vh] z-20 text-center pointer-events-none mobile-text">
+                    <p class="mobile-line opacity-0 text-[2.8vw] leading-[1.2] font-title text-xl text-3rd">"IS HER LOVE REAL?"</p>
+                    <p class="mobile-line opacity-0 text-[1vw] leading-[1.2] font-title text-xl text-3rd">"JUST BECAUSE YOU <br> CHOSE THIS FOR HER <br> DOESN'T MAKE IT <br> LESS REAL"</p>
+                </div>
             </div>
         </section>
 
+
         <!-- WHY DON'T YOU LOVE ME -->
-        <section id="love" class="love-section h-screen w-full">
-            <div class="love-stage relative h-full w-full overflow-hidden">
+
+        <section id="love" class="love-section relative h-screen min-h-screen w-full overflow-hidden">
+            <div class="love-stage relative flex h-full w-full items-center justify-center">
+                <div class="love-writing w-[95%] max-w-none text-center">
+                    <p  id="love-text" class="font-title2 whitespace-normal text-5xl leading-[1.6] text-[#f5e9e9] md:whitespace-nowrap md:text-7xl lg:text-[15vh]"aria-label="Why don't you love me???"></p>
+                </div>
             </div>
         </section>
 
     </main>
 
+
     <!-- INDICADORES DE SECCIONES -->
+
+
     <nav id="indicadores-secciones"
         aria-label="Navegación por secciones"
         class="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center justify-center gap-3 rounded-full bg-1st px-6 py-4 md:gap-3 md:px-8 md:py-6 lg:gap-4 lg:px-6 lg:py-4">
@@ -350,14 +365,34 @@
             aria-label="Ir a Love"></a>
     </nav>
 
-    <footer></footer>
+    <!-- FOOTER -->
+
+
+    <footer class="footer-obs relative flex h-[40vh] w-full items-end justify-center overflow-hidden bg-1st">
+        <div class="absolute top-[10%] z-20 flex items-center justify-center gap-8 text-2xl text-3rd">
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-tiktok"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+        </div>
+        <img class="img-footer bottom-[7%] relative z-10 w-[60vw] h-auto object-contain" src="media/img/footer.png">
+        <div class="absolute bottom-[3%] z-20 w-[90%] text-center text-sm text-3rd font-text">
+            <p>Academic project for non-commercial purposes. All assets remain the property of their respective copyright holders</p>
+        </div>
+    </footer> 
+
 
     <!-- LIBRARIES -->
+
+
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 
+
     <!-- CUSTOM JAVASCRIPT -->
+
+
     <script src="js/script.js"></script>
 
 </body>
