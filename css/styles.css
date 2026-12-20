@@ -184,3 +184,208 @@
     background-position: center;
     background-repeat: no-repeat;
 }
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html,
+    body {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .willow-story {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+    }
+
+    .willow-stage {
+        display: flex !important;
+        min-height: 100vh;
+        height: auto !important;
+        flex-direction: column;
+        justify-content: center;
+        overflow: visible !important;
+        padding: 5rem 1rem;
+    }
+
+    #willow-model.willow-model {
+        position: relative !important;
+        top: auto !important;
+        left: 50% !important;
+        display: block;
+        width: min(90vw, 680px) !important;
+        height: min(90vw, 680px) !important;
+        max-width: 100%;
+        transform: translateX(-50%) !important;
+    }
+
+    .willow-text {
+        position: relative !important;
+        top: auto !important;
+        left: 50% !important;
+        width: min(92vw, 900px) !important;
+        margin-top: 1rem;
+        transform: translateX(-50%) !important;
+    }
+
+    .willow-text h2 {
+        animation: none !important;
+        will-change: auto !important;
+    }
+
+    #polaroid.polaroid-section {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+    }
+
+    .polaroid-scroll {
+        display: flex !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10rem;
+        overflow: visible !important;
+        padding: 17rem 1.5rem 0 1.5rem;
+        background-size: cover !important;
+        transform: none !important;
+    }
+
+    .polaroid-scroll .polaroid-phrase,
+    .polaroid-scroll .polaroid-image {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: min(90vw, 620px) !important;
+        max-width: 100%;
+        margin: 0 auto;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .polaroid-scroll .polaroid-image {
+        width: min(80vw, 520px) !important;
+    }
+
+    .polaroid-image {
+        padding-top: 32em;
+    }
+
+    #photo-gallery.gallery-section {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+    }
+
+    .gallery-scroll {
+        display: grid !important;
+        width: 100% !important;
+        height: auto !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+        background-size: cover !important;
+        transform: none !important;
+    }
+
+    .gallery-scroll .gallery-photo {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 18vh;
+        max-height: 38vh;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    #car {
+        padding: 3rem 0;
+    }
+
+    #car > div {
+        display: flex;
+        height: auto !important;
+        min-height: 90vh;
+        align-items: center;
+        justify-content: center;
+        overflow: visible !important;
+    }
+
+    #car .phone-container {
+        top: auto !important;
+        left: auto !important;
+        margin: 0 auto;
+        transform: none !important;
+    }
+
+    #car .mobile-text {
+        margin: 0 auto;
+        transform: none !important;
+    }
+
+    #car .mobile-line {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+
+    #love.love-section {
+        min-height: 75vh;
+        overflow: visible !important;
+        padding: 5rem 0;
+    }
+
+    #love-text .love-letter {
+        opacity: 1 !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+
+    .c {
+        animation: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* En pantallas estrechas, la galería accesible pasa a una sola columna. */
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+
+    .polaroid-image {
+        padding-top: 20em;
+    }
+
+    #car .phone-container {
+        width: min(310px) !important;
+    }
+
+    .gallery-scroll {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gallery-scroll .gallery-photo {
+        max-height: none;
+    }
+}
