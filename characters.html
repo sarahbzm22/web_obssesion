@@ -64,48 +64,6 @@
 
 <body class="m-0 min-w-[320px] overflow-x-hidden bg-1st font-text text-3rd antialiased">
 
-
-    <!-- INTRO SCREEN -->
-    <div class="intro-screen fixed inset-0 z-[1000] grid place-items-center bg-1st px-5 py-8" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
-
-
-        <div class="flex w-full max-w-[38rem] flex-col items-center text-center">
-
-
-            <!-- Sound icons -->
-            <div class="mb-10 flex items-center justify-center gap-8" aria-hidden="true">
-
-                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/headphones.svg" alt="">
-
-                <img class="block h-auto w-[5em] opacity-90 invert" src="media/img/icons/speaker.svg" alt="">
-            </div>
-
-            <h2 class="m-0 font-title text-2xl font-normal leading-none" id="intro-heading">
-
-                FOR A BETTER EXPERIENCE
-            </h2>
-
-
-            <p class="mb-10 mt-5 max-w-[25rem] text-[clamp(.85rem,2vw,1rem)] leading-relaxed text-[#aaa]">
-                Please turn up your volume and use headphones.
-            </p>
-
-
-            <button class="rounded-full inline-flex min-w-[13.5rem] items-center justify-between gap-4 bg-2nd/40 px-5 py-4 text-xs font-semibold tracking-[.15em] text-white transition-colors duration-300 hover:border-red-500 hover:bg-2nd" id="enter-button" type="button">
-                <span>CLICK TO ENTER</span>
-                <span class="text-base" aria-hidden="true">↗</span>
-            </button>
-
-
-            <p class="mt-9 text-[.55rem] text-[#666]">
-                SOUND ON RECOMMENDED
-            </p>
-
-
-        </div>
-    </div>
-
-
     <!-- HEADER -->
     <header class="site-header invisible pointer-events-none fixed left-0 top-0 z-[100] flex w-full flex-wrap items-center justify-between gap-4 px-5 py-6 opacity-0 lg:flex-nowrap lg:gap-8" id="site-header" aria-label="Main navigation">
 
@@ -187,7 +145,7 @@
                 <p class="hero-kicker mb-6 text-3rd/70 font-text">
                     THE PEOPLE IN THE STORY,
                 </p>
-                <h1 class="m-0 font-details text-[5em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
+                <h1 class="m-0 font-details text-[4em] leading-[.9] tracking-[-.055em] text-3rd opacity-0 md:text-[8rem] lg:text-[13rem]" id="hero-title">
                     CHARACTERS
                 </h1>
                 <p class="hero-subtitle mt-7 text-3rd/70 font-text">
@@ -200,17 +158,17 @@
         <!-- NIKKI -->
 
         <section class="relative w-full h-screen bg-1st">
-            <div class="w-full h-full flex items-center justify-between">
-                <div class="w-1/2 h-full flex items-center justify-center">
+            <div class="w-full h-full flex flex-col items-center justify-between lg:flex-row">
+                <div class="w-2/2 h-full flex items-center justify-center lg:w-1/2">
                     <img src="media/img/characters/NIKKI_POLAROID.png"
                     class="c w-[90%] h-auto object-contain"
                     alt="Nikki">
                 </div>
 
-                <div class="w-1/2 h-full flex flex-col justify-center px-[3vw]">
-                    <h1 class="text-2nd text-[6vw] font-title">NIKKI</h1>
-                    <h2 class="text-2nd text-[1.5rem] mb-[2vw] font-title">PLAYED BY INDE NAVARRETTE</h2>
-                    <p class="text-3rd text-[0.9vw] leading-relaxed max-w-[82%] font-text">
+                <div class="w-2/2 h-full flex flex-col px-[12vw] lg:w-1/2 lg:px-[3vw]">
+                    <h1 class="text-2nd text-[12vw] font-title lg:text-[6vw]">NIKKI</h1>
+                    <h2 class="text-2nd text-[1rem] mb-[4vw] font-title lg:text-[1.5rem] lg:mb-[2vw]">PLAYED BY INDE NAVARRETTE</h2>
+                    <p class="text-3rd text-[3.3vw] leading-relaxed max-w-full font-text lg:text-[0.9vw]">
                     Nikki is one of Bear's closest friends and the person he has secretly been in love with for a long time. Outgoing and independent, she sees Bear as a friend rather than a romantic partner. However, everything changes when Bear uses the mysterious One Wish Willow to make her fall in love with him. As her behaviour becomes increasingly strange and unsettling, Nikki finds herself at the centre of a situation beyond her control. Her character represents the loss of personal freedom and the  disturbing consequences of confusing love with possession.
                     </p>
                 </div>
@@ -220,16 +178,16 @@
         <!-- BEAR -->
 
         <section class="relative w-full h-screen bg-6th">
-            <div class="w-full h-full flex items-center justify-between">
-                <div class="w-1/2 h-full flex flex-col justify-center px-[8vw]">
-                    <h1 class="text-1st text-[6vw] font-title">BEAR</h1>
-                    <h2 class="text-1st text-[1.5rem] mb-[2vw] font-title">PLAYED BY MICHAEL JOHNSTON</h2>
-                    <p class="text-3rd text-[0.9vw] leading-relaxed max-w-full font-text">
+            <div class="w-full h-full flex flex-col-reverse items-center justify-between lg:flex-row">
+                <div class="w-2/2 h-full flex flex-col px-[12vw] lg:w-1/2 lg:px-[3vw]">
+                    <h1 class="text-1st text-[12vw] font-title lg:text-[6vw]">BEAR</h1>
+                    <h2 class="text-1st text-[1rem] mb-[4vw] font-title lg:text-[1.5rem] lg:mb-[2vw]">PLAYED BY MICHAEL JOHNSTON</h2>
+                    <p class="text-3rd text-[3.3vw] leading-relaxed max-w-full font-text lg:text-[0.9vw]">
                     Bear is a shy and insecure young man who works at a music store alongside his friends. He has been secretly in love with Nikki for a long time but struggles to express his feelings, afraid of rejection. When he discovers the One Wish Willow, he sees an opportunity to finally obtain the love he has always wanted. However, his decision reveals the darker side of his desires, as his need to be loved begins to take priority over Nikki's own feelings. He represents the dangerous boundary between romantic idealisation and obsession.
                     </p>
                 </div>
 
-                <div class="w-1/2 h-full flex items-center justify-center">
+                <div class="w-2/2 h-full flex items-center justify-center lg:w-1/2">
                     <img src="media/img/characters/BEAR_POLAROID.png"
                     class="c w-[90%] h-auto object-contain"
                     alt="Bear">
@@ -240,17 +198,17 @@
         <!-- SARAH -->
 
         <section class="relative w-full h-screen bg-1st">
-            <div class="w-full h-full flex items-center justify-between">
-                <div class="w-1/2 h-full flex items-center justify-center">
+            <div class="w-full h-full flex flex-col items-center justify-between lg:flex-row">
+                <div class="w-2/2 h-full flex items-center justify-center lg:w-1/2">
                     <img src="media/img/characters/SARAH_POLAROID.png"
                     class="c w-[90%] h-auto object-contain"
                     alt="Sarah">
                 </div>
 
-                <div class="w-1/2 h-full flex flex-col justify-center px-[3vw]">
-                    <h1 class="text-2nd text-[6vw] font-title">SARAH</h1>
-                    <h2 class="text-2nd text-[1.5rem] mb-[2vw] font-title">PLAYED BY MEGAN LAWLESS</h2>
-                    <p class="text-3rd text-[0.9vw] leading-relaxed max-w-[82%] font-text">
+                <div class="w-2/2 h-full flex flex-col px-[12vw] lg:w-1/2 lg:px-[3vw]">
+                    <h1 class="text-2nd text-[12vw] font-title lg:text-[6vw]">SARAH</h1>
+                    <h2 class="text-2nd text-[1rem] mb-[4vw] font-title lg:text-[1.5rem] lg:mb-[2vw]">PLAYED BY MEGAN LAWLESS</h2>
+                    <p class="text-3rd text-[3.3vw] leading-relaxed max-w-full font-text lg:text-[0.9vw]">
                     Sarah is part of Bear and Nikki's close circle of friends and the daughter of Carter, Bear's boss. She knows about Bear's feelings for Nikki, but her relationship with him is more complicated than it initially appears, as she also has feelings for him. As the      consequences of Bear's wish become increasingly apparent, Sarah starts questioning Nikki's unusual behaviour and becomes more involved in the events unfolding around them. Her character highlights the emotional tensions within the friendship group and shows how Bear's decisions affect those closest to him.</p>
                 </div>
             </div>
@@ -259,15 +217,15 @@
         <!-- IAN -->
 
         <section class="relative w-full h-screen bg-6th">
-            <div class="w-full h-full flex items-center justify-between">
-                <div class="w-1/2 h-full flex flex-col justify-center px-[8vw]">
-                    <h1 class="text-1st text-[6vw] font-title">IAN</h1>
-                    <h2 class="text-1st text-[1.5rem] mb-[2vw] font-title">PLAYED BY COOPER TOMLISON</h2>
-                    <p class="text-3rd text-[0.9vw] leading-relaxed max-w-full font-text">
+            <div class="w-full h-full flex flex-col-reverse items-center justify-between lg:flex-row">
+                <div class="w-2/2 h-full flex flex-col px-[12vw] lg:w-1/2 lg:px-[3vw]">
+                    <h1 class="text-1st text-[12vw] font-title lg:text-[6vw]">IAN</h1>
+                    <h2 class="text-1st text-[1rem] mb-[4vw] font-title lg:text-[1.5rem] lg:mb-[2vw]">PLAYED BY COOPER TOMLISON</h2>
+                    <p class="text-3rd text-[3.3vw] leading-relaxed max-w-full font-text lg:text-[0.9vw]">
                     Ian is a mutual friend of Bear and Nikki and works alongside them at the music store. More direct and outspoken than Bear, he is aware of his friend's feelings towards Nikki and often offers his perspective on their complicated relationship. As strange events begin to unfold following Bear's wish, Ian becomes involved in the increasingly unsettling situation. His character helps establish the dynamics of the friendship group and demonstrates how Bear's actions begin to affect the people around him.</p>
                 </div>
 
-                <div class="w-1/2 h-full flex items-center justify-center">
+                <div class="w-2/2 h-full flex items-center justify-center lg:w-1/2">
                     <img src="media/img/characters/IAN_POLAROID.png"
                     class="c w-[90%] h-auto object-contain"
                     alt="Ian">
