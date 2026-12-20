@@ -2088,3 +2088,320 @@ window.addEventListener("load", () => {
     );
 
 })();
+
+
+// SECCIÓN COCHE
+
+(() => {
+
+    "use strict";
+
+    const carSection = document.querySelector("#car");
+    const phoneContainer = document.querySelector(".phone-container");
+    const phoneModel = document.querySelector("#mi-modelo");
+
+    if (
+        !carSection ||
+        !phoneContainer ||
+        !phoneModel ||
+        !window.gsap ||
+        !window.ScrollTrigger
+    ) {
+        return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mobileTexts = gsap.utils.toArray(
+        "#car .mobile-line"
+    );
+
+    /* =====================================================
+       CONFIGURATION
+       ===================================================== */
+
+    phoneModel.removeAttribute("camera-controls");
+    phoneModel.style.pointerEvents = "none";
+
+    phoneModel.setAttribute("loading", "eager");
+    phoneModel.setAttribute("reveal", "auto");
+
+    /* =====================================================
+       WAIT FOR MODEL
+       ===================================================== */
+
+    function waitForModel() {
+
+        return new Promise((resolve, reject) => {
+
+            if (phoneModel.loaded) {
+                resolve();
+                return;
+            }
+
+            phoneModel.addEventListener("load", resolve, {
+                once: true
+            });
+
+            phoneModel.addEventListener("error", () => {
+                reject(new Error("No se ha podido cargar el teléfono 3D."));
+            }, {
+                once: true
+            });
+
+        });
+
+    }
+
+    /* =====================================================
+       INITIALIZE
+       ===================================================== */
+
+    async function initCarAnimation() {
+
+        await customElements.whenDefined("model-viewer");
+        await waitForModel();
+
+        /* =================================================
+           INITIAL POSITION
+           ================================================= */
+
+        // Tailwind conserva el centrado vertical y horizontal.
+        // GSAP controla únicamente el desplazamiento horizontal.
+
+        gsap.set(phoneContainer, {
+            translateX: () => window.innerWidth * 1.2
+        });
+
+        /* =================================================
+           INITIAL TEXT STATE
+           ================================================= */
+
+        gsap.set(mobileTexts, {
+            opacity: 0,
+            y: 8,
+            filter: "blur(12px)"
+        });
+
+        /* =================================================
+           MAIN TIMELINE
+           ================================================= */
+
+        const carTimeline = gsap.timeline({
+
+            scrollTrigger: {
+                trigger: carSection,
+                start: "top top",
+                end: "+=4000",
+
+                pin: true,
+                pinSpacing: true,
+
+                scrub: 1,
+                anticipatePin: 1,
+
+                invalidateOnRefresh: true
+            }
+
+        });
+
+        /* =================================================
+           1. PHONE ENTRANCE
+           ================================================= */
+
+        carTimeline.to(phoneContainer, {
+
+            translateX: 0,
+
+            duration: 4.5,
+            ease: "none"
+
+        }, 0);
+
+        /* =================================================
+           2. FIRST TEXT
+           ================================================= */
+
+        carTimeline.to(mobileTexts[0], {
+
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+
+            duration: 0.7,
+            ease: "none"
+
+        }, 4.8);
+
+        /* =================================================
+           3. SECOND TEXT
+           ================================================= */
+
+        carTimeline.to(mobileTexts[1], {
+
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+
+            duration: 0.7,
+            ease: "none"
+
+        }, 6);
+
+        /* =================================================
+           4. FINAL HOLD
+           ================================================= */
+
+        carTimeline.to({}, {
+            duration: 1.5
+        });
+
+        /* =================================================
+           REFRESH
+           ================================================= */
+
+        ScrollTrigger.refresh();
+
+    }
+
+    initCarAnimation().catch((error) => {
+
+        console.error(
+            "Error en la sección del teléfono:",
+            error
+        );
+
+    });
+
+})();
+
+/* =========================================================
+   WHY DON'T YOU LOVE ME
+   ========================================================= */
+
+(() => {
+    "use strict";
+
+    const section = document.querySelector("#love");
+    const textContainer = document.querySelector("#love-text");
+
+    if (!section || !textContainer || !window.gsap || !window.ScrollTrigger) {
+        return;
+    }
+
+    /* ---------------------------------------------------------
+       TEXTO
+       --------------------------------------------------------- */
+
+    const words = ["Why", "don't", "you", "love", "me???"];
+
+    textContainer.innerHTML = "";
+
+    const letters = [];
+
+    words.forEach((word, wordIndex) => {
+
+        const wordContainer = document.createElement("span");
+
+        wordContainer.className = "love-word inline-block whitespace-nowrap";
+
+        [...word].forEach((character) => {
+
+            const letter = document.createElement("span");
+
+            letter.className = "love-letter inline-block";
+            letter.textContent = character;
+
+            wordContainer.appendChild(letter);
+            letters.push(letter);
+
+        });
+
+        textContainer.appendChild(wordContainer);
+
+        // Espacio inseparable entre palabras
+        if (wordIndex < words.length - 1) {
+            textContainer.appendChild(
+                document.createTextNode("\u00A0")
+            );
+        }
+
+    });
+
+    /* ---------------------------------------------------------
+       AUDIO
+       --------------------------------------------------------- */
+
+    const loveAudio = new Audio("media/audio/nikki.mp3");
+
+    loveAudio.preload = "auto";
+    loveAudio.volume = 0.8;
+
+    let audioStarted = false;
+
+    function startAudio() {
+
+        if (audioStarted) return;
+
+        audioStarted = true;
+
+        loveAudio.play().catch((error) => {
+            audioStarted = false;
+            console.warn("No se ha podido reproducir el audio:", error);
+        });
+
+    }
+
+    /* ---------------------------------------------------------
+       ESTADO INICIAL
+       --------------------------------------------------------- */
+
+    gsap.set(letters, {
+        opacity: 0
+    });
+
+    /* ---------------------------------------------------------
+       ANIMACIÓN
+       --------------------------------------------------------- */
+
+    const timeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "+=2200",
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+
+            onUpdate: (self) => {
+                if (self.progress > 0.01) {
+                    startAudio();
+                }
+            },
+
+            onLeaveBack: () => {
+                loveAudio.pause();
+                loveAudio.currentTime = 0;
+                audioStarted = false;
+            }
+        }
+    });
+
+    timeline.to(letters, {
+        opacity: 1,
+        duration: 0.08,
+        stagger: 0.18,
+        ease: "none"
+    });
+
+    /* ---------------------------------------------------------
+       REFRESH
+       --------------------------------------------------------- */
+
+    requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+    });
+
+})();
